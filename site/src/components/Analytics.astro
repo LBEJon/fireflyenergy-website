@@ -1,8 +1,8 @@
 ---
 /**
  * Google tag (GA4 + Google Ads) and Meta Pixel. Each loads only when its ID is set at
- * build time, and only on the production hostname, so previews and local runs never
- * pollute the data.
+ * build time, only on the production hostname (previews and local runs never pollute the
+ * data), and only after the visitor accepts cookies (CookieConsent.astro).
  *   PUBLIC_GA_ID            G-XXXXXXXXXX   (Google Analytics 4)
  *   PUBLIC_GADS_ID          AW-XXXXXXXXX   (Google Ads, optional)
  *   PUBLIC_GADS_LEAD_LABEL  conversion label for "Lead" (optional)
@@ -21,6 +21,14 @@ const cfg = JSON.stringify({ GA, ADS, ADS_LABEL, PIXEL });
   <script is:inline define:vars={{ cfg }}>
     (function () {
       if (!/(^|\.)fireflyenergy\.mx$/.test(location.hostname)) return; // production only
+      // Consent first: nothing loads until the visitor accepts in CookieConsent.astro, which calls
+      // ffLoadTracking. A returning visitor who already accepted loads straight away.
+      let loaded = false;
+      window.ffLoadTracking = function () { if (loaded) return; loaded = true; load(); };
+      let stored = null;
+      try { stored = localStorage.getItem('ff-consent'); } catch (e) {}
+      if (stored === 'granted') window.ffLoadTracking();
+      function load() {
       const c = JSON.parse(cfg);
       const tagId = c.GA || c.ADS;
       window.dataLayer = window.dataLayer || [];
@@ -57,6 +65,7 @@ const cfg = JSON.stringify({ GA, ADS, ADS_LABEL, PIXEL });
           : /\/calculator\/?(#|$|\?)/.test(href) ? 'begin_assessment' : '');
         if (name) window.ffTrack(name, { link_location: location.pathname });
       }, { capture: true });
+      }
     })();
   </script>
 )}

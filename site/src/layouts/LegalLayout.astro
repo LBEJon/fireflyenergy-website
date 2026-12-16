@@ -1,0 +1,56 @@
+---
+// Layout for the Markdown legal pages in src/pages/legal and src/pages/es/legal.
+// Frontmatter: title, description, locale ('es' | 'en'), doc ('privacy' | 'terms' | 'warranty' | 'deposits'), updated.
+import Base from './Base.astro';
+import SiteNav from '../components/home/SiteNav.astro';
+import SiteFooter from '../components/home/SiteFooter.astro';
+import { legalCopy, legalHref, LEGAL_DOCS, type LegalDoc } from '../lib/legal';
+import type { Locale } from '../lib/i18n';
+import '../styles/v2.css';
+
+const { frontmatter } = Astro.props;
+const locale = frontmatter.locale as Locale;
+const doc = frontmatter.doc as LegalDoc;
+const c = legalCopy[locale];
+const path = `legal/${doc}`;
+---
+<Base title={`${frontmatter.title} — Firefly Energy`} description={frontmatter.description} locale={locale} path={path}>
+  <SiteNav locale={locale} path={path} />
+  <main id="main" class="lg">
+    <div class="lg__wrap">
+      <p class="lg__draft" role="note"><strong>{c.draft}</strong></p>
+      <nav class="lg__tabs" aria-label={c.legalTitle}>
+        {LEGAL_DOCS.map((d) => (
+          <a href={legalHref(locale, d)} aria-current={d === doc ? 'page' : undefined}>{c.titles[d]}</a>
+        ))}
+      </nav>
+      <article class="lg__body">
+        <slot />
+      </article>
+      {frontmatter.updated && <p class="lg__updated">{locale === 'es' ? 'Última actualización' : 'Last updated'}: {frontmatter.updated}</p>}
+    </div>
+  </main>
+  <SiteFooter locale={locale} />
+</Base>
+
+<style>
+  .lg { background: var(--ff-paper, #fbfbf7); color: var(--ff-ink, #2a2d34); padding: 7.5rem 1.25rem 4rem; }
+  .lg__wrap { max-width: 46rem; margin: 0 auto; }
+  .lg__draft { margin: 0 0 1.5rem; padding: .9rem 1rem; border-radius: 10px; background: #fff4d6; border: 2px solid #b07d00; color: #3d2c00; line-height: 1.5; }
+  .lg__tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+  .lg__tabs a { padding: .45rem .8rem; border-radius: 999px; border: 1px solid #c9ccd2; color: inherit; text-decoration: none; font-size: .9rem; }
+  .lg__tabs a:hover { border-color: #2a2d34; }
+  .lg__tabs a:focus-visible { outline: 3px solid #2a2d34; outline-offset: 2px; }
+  .lg__tabs a[aria-current='page'] { background: #2a2d34; color: #fff; border-color: #2a2d34; }
+  .lg__body { line-height: 1.7; }
+  .lg__body :global(h1) { font-family: var(--ff-display, 'Archivo Narrow', sans-serif); font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 1rem; }
+  .lg__body :global(h2) { font-size: 1.3rem; margin: 2.25rem 0 .5rem; }
+  .lg__body :global(h3) { font-size: 1.05rem; margin: 1.5rem 0 .4rem; }
+  .lg__body :global(a) { color: #2a5d00; text-decoration: underline; }
+  .lg__body :global(a:focus-visible) { outline: 3px solid #2a2d34; outline-offset: 2px; }
+  .lg__body :global(table) { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  .lg__body :global(th), .lg__body :global(td) { border: 1px solid #d5d8dd; padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  .lg__body :global(th) { background: #eef0ea; }
+  .lg__body :global(blockquote) { margin: 1rem 0; padding: .6rem 1rem; border-left: 4px solid #9ed500; background: #f3f6ea; }
+  .lg__updated { margin-top: 3rem; font-size: .9rem; color: #5b606b; }
+</style>

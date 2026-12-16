@@ -4,15 +4,15 @@ import type { Locale } from '../lib/i18n';
 const en = {
   metaTitle: 'Battery Backup & Solar in San Miguel de Allende | Firefly Energy',
   metaDesc:
-    'Automatic home battery backup and solar, sized from your CFE bill and installed by a local San Miguel de Allende team. Under 20 ms switchover, 8-year warranty.',
+    'Automatic home battery backup and solar, sized from your CFE bill and installed by a local San Miguel de Allende team. Automatic switchover in milliseconds, 8-year warranty on inverter and battery.',
   nav: { how: 'How it works', stays: 'Equipment', installs: 'Installs', business: 'Business', dealers: 'Dealers', faq: 'FAQ', cta: 'Get my proposal' },
   hero: {
     h1a: 'San Miguel goes dark.',
     h1b: 'Your home stays on.',
-    sub: 'Automatic battery backup, sized from your CFE bill and installed by a local team. When the grid drops, your lights, internet, fridge and water pump carry on in under 20 milliseconds.',
+    sub: 'Automatic battery backup, sized from your CFE bill and installed by a local team. When the grid drops, your lights, internet, fridge and water pump carry on, switching over automatically in milliseconds.',
     cta: 'Get my customized proposal',
     wa: 'WhatsApp us',
-    trust: ['20 years serving Mexico', '8-year warranty incl. installation & support', 'Local San Miguel team'],
+    trust: ['20 years serving Mexico', '8-year warranty on inverter & battery', 'Local San Miguel team'],
     gridLabel: 'CFE grid',
     homeLabel: 'Your home',
     on: 'On',
@@ -26,7 +26,7 @@ const en = {
     insideA: 'Quiet. Compact. Always on.',
     pinInv: 'Hybrid inverter · 12 kW',
     pinBat: 'Battery · 16 kWh',
-    insideB: 'A Firefly inverter and battery fit on one wall. When the grid drops, your home switches over in under 20 milliseconds.',
+    insideB: 'A Firefly inverter and battery fit on one wall. When the grid drops, your home switches over automatically in milliseconds.',
     insideAlt: 'A Firefly 12 kW inverter on a terracotta wall above a Firefly 16 kWh battery, beside a potted palm, in the entry of a San Miguel de Allende home.',
   },
   flow: {
@@ -35,12 +35,12 @@ const en = {
     nodes: {
       solar: ['Solar panels', 'Free power by day (optional)'],
       grid: ['CFE grid', 'Still connected, dips smoothed out'],
-      inverter: ['Firefly hybrid inverter', 'The brain: switches in under 20 ms'],
+      inverter: ['Firefly hybrid inverter', 'The brain: switches over in milliseconds'],
       battery: ['Firefly battery', 'Stored power for nights and outages'],
       home: ['Your home', 'Steady power, whatever the source'],
     },
     modes: [
-      { key: 'outage', name: 'Grid fails', h: 'The grid fails.', p: 'CFE drops. In under 20 ms the inverter moves the whole house to Firefly power. Nobody notices.' },
+      { key: 'outage', name: 'Grid fails', h: 'The grid fails.', p: 'CFE drops. In milliseconds the inverter moves the backed-up circuits to Firefly power. Most people never notice.' },
       { key: 'solar', name: 'Solar', h: 'Solar feeds the home and the battery.', p: 'Panels power the house first and send what’s left into the battery.' },
       { key: 'battery', name: 'Battery', h: 'The battery kicks in.', p: 'No sun and no grid? The battery runs the house on the power it stored.' },
       { key: 'export', name: 'Grid feed', h: 'Surplus goes back to CFE.', p: 'With a CFE net-metering contract, power left over after your home is covered flows back to the grid for credit.' },
@@ -48,12 +48,12 @@ const en = {
     offline: 'Offline',
   },
   handoff: {
-    title: 'Twenty milliseconds. Faster than a blink.',
-    lede: 'Firefly checks your power 60 times a second. You never touch a switch.',
+    title: 'Milliseconds. Faster than a blink.',
+    lede: 'Firefly watches your power constantly. You never touch a switch.',
     steps: [
       { t: '0 ms', h: 'CFE drops.', p: 'The inverter sees the grid fall away, or a voltage spike or dip coming in, and disconnects from it.' },
-      { t: '< 20 ms', h: 'Your battery takes over.', p: 'Faster than lights can flicker. Modems, computers and clocks don’t notice.' },
-      { t: 'Hours', h: 'Solar keeps it topped up.', p: 'With panels, the battery refills through the day and rides out most long outages.' },
+      { t: 'Milliseconds', h: 'Your battery takes over.', p: 'Fast enough that most modems, computers and clocks keep running.' },
+      { t: 'Hours', h: 'Solar keeps it topped up.', p: 'With panels, the battery refills through the day and stretches your backup through long outages, depending on sun and use.' },
       { t: 'Grid back', h: 'Back to CFE, quietly.', p: 'When the grid returns and steadies, Firefly hands back and recharges. Nothing to reset.' },
     ],
   },
@@ -71,8 +71,8 @@ const en = {
     essentials: 'Essentials only',
     normal: 'Normal use',
     hrs: '~{h} hrs',
-    warranty: 'Every Firefly inverter and battery carries an 8-year warranty, including installation and support.',
-    fine: '8-year warranty incl. installation and support. Runtimes are estimates on battery alone (~25 kWh/day); with solar, most outages are ridden out entirely.',
+    warranty: 'Every Firefly inverter and battery carries an 8-year Firefly warranty, and our installation work is covered for 2 years.',
+    fine: '8-year warranty on inverter and battery; 2 years on installation. Runtimes are estimates on battery alone (~25 kWh/day); solar can extend them, depending on sun and use.',
     cta: 'Get my recommendation',
     inverters: [
       { key: 'k72', chip: '7.2 kW', name: 'Firefly 7.2 kW Hybrid Inverter', fit: 'Smaller homes, or the essential circuits of a larger one.', specs: ['7.2 kW continuous, 10.8 kW surge', 'Up to 9 kW of solar panels', '120/240 V: runs pumps and A/C'] },
@@ -92,8 +92,8 @@ const en = {
     featureAlt: 'A Firefly inverter and battery installed outdoors under a covered stone entry in San Miguel at sunset',
     specs: [
       ['20 years', 'serving homes and businesses across Mexico'],
-      ['8-year warranty', 'on inverter and battery, including installation and support'],
-      ['6,000+ cycles', 'LiFePO₄ battery chemistry, built for daily use'],
+      ['8-year warranty', 'on inverter and battery, plus 2 years on installation and local support'],
+      ['6,000+ cycles', 'manufacturer-rated LiFePO₄ battery chemistry, built for daily use'],
       ['Grows with you', 'add batteries, solar or a generator any time'],
     ],
   },
@@ -102,7 +102,7 @@ const en = {
     steps: [
       { h: 'Send your bill or book a visit', p: 'Upload a photo of your CFE bill or ask for a site visit. Two minutes, no obligation.' },
       { h: 'We size it and send a proposal', p: 'We read your real usage and design the system around it: what stays on, for how long.' },
-      { h: 'We install and stay on call', p: 'Our own local crew installs and configures everything, backed by an 8-year warranty and support.' },
+      { h: 'We install and stay on call', p: 'Our own local crew installs and configures everything, backed by an 8-year equipment warranty and local support.' },
     ],
     cta: 'Start with my CFE bill',
   },
@@ -155,15 +155,15 @@ type HomeCopy = typeof en;
 const es: HomeCopy = {
   metaTitle: 'Respaldo de baterías y solar en San Miguel de Allende | Firefly Energy',
   metaDesc:
-    'Respaldo automático con baterías y energía solar para tu casa, dimensionado con tu recibo de CFE e instalado por un equipo local en San Miguel de Allende. Cambio en menos de 20 ms, garantía de 8 años.',
+    'Respaldo automático con baterías y energía solar para tu casa, dimensionado con tu recibo de CFE e instalado por un equipo local en San Miguel de Allende. Cambio automático en milisegundos, garantía de 8 años en inversor y batería.',
   nav: { how: 'Cómo funciona', stays: 'Equipo', installs: 'Instalaciones', business: 'Negocios', dealers: 'Distribuidores', faq: 'Preguntas', cta: 'Mi propuesta' },
   hero: {
     h1a: 'San Miguel se apaga.',
     h1b: 'Tu casa sigue encendida.',
-    sub: 'Respaldo automático con baterías, dimensionado con tu recibo de CFE e instalado por un equipo local. Cuando se va la luz, tus luces, internet, refrigerador y bomba de agua siguen funcionando en menos de 20 milisegundos.',
+    sub: 'Respaldo automático con baterías, dimensionado con tu recibo de CFE e instalado por un equipo local. Cuando se va la luz, tus luces, internet, refrigerador y bomba de agua siguen funcionando: el cambio es automático, en milisegundos.',
     cta: 'Quiero mi propuesta personalizada',
     wa: 'Escríbenos por WhatsApp',
-    trust: ['20 años en México', 'Garantía de 8 años con instalación y soporte', 'Equipo local en San Miguel'],
+    trust: ['20 años en México', 'Garantía de 8 años en inversor y batería', 'Equipo local en San Miguel'],
     gridLabel: 'Red CFE',
     homeLabel: 'Tu casa',
     on: 'Encendida',
@@ -177,7 +177,7 @@ const es: HomeCopy = {
     insideA: 'Silencioso. Compacto. Siempre encendido.',
     pinInv: 'Inversor híbrido · 12 kW',
     pinBat: 'Batería · 16 kWh',
-    insideB: 'Un inversor y una batería Firefly caben en una sola pared. Cuando se va la luz, tu casa cambia en menos de 20 milisegundos.',
+    insideB: 'Un inversor y una batería Firefly caben en una sola pared. Cuando se va la luz, tu casa cambia automáticamente en milisegundos.',
     insideAlt: 'Un inversor Firefly de 12 kW en un muro terracota sobre una batería Firefly de 16 kWh, junto a una palma, en la entrada de una casa de San Miguel de Allende.',
   },
   flow: {
@@ -186,12 +186,12 @@ const es: HomeCopy = {
     nodes: {
       solar: ['Paneles solares', 'Energía gratis de día (opcional)'],
       grid: ['Red de CFE', 'Sigues conectado, sin bajas ni picos'],
-      inverter: ['Inversor híbrido Firefly', 'El cerebro: cambia en menos de 20 ms'],
+      inverter: ['Inversor híbrido Firefly', 'El cerebro: cambia en milisegundos'],
       battery: ['Batería Firefly', 'Energía guardada para noches y apagones'],
       home: ['Tu casa', 'Energía estable, venga de donde venga'],
     },
     modes: [
-      { key: 'outage', name: 'Falla la red', h: 'Falla la red.', p: 'Se va la CFE. En menos de 20 ms el inversor pasa toda la casa a energía Firefly. Nadie lo nota.' },
+      { key: 'outage', name: 'Falla la red', h: 'Falla la red.', p: 'Se va la CFE. En milisegundos el inversor pasa los circuitos respaldados a energía Firefly. Casi nadie lo nota.' },
       { key: 'solar', name: 'Solar', h: 'El sol alimenta la casa y la batería.', p: 'Los paneles mueven primero la casa y mandan lo que sobra a la batería.' },
       { key: 'battery', name: 'Batería', h: 'Entra la batería.', p: '¿Sin sol y sin red? La batería mueve la casa con la energía que guardó.' },
       { key: 'export', name: 'Venta a la red', h: 'El excedente regresa a CFE.', p: 'Con contrato de medición neta con CFE, la energía que sobra después de cubrir tu casa se envía a la red como crédito.' },
@@ -199,12 +199,12 @@ const es: HomeCopy = {
     offline: 'Sin servicio',
   },
   handoff: {
-    title: 'Veinte milisegundos. Más rápido que un parpadeo.',
-    lede: 'Firefly revisa tu energía 60 veces por segundo. Nunca tocas un interruptor.',
+    title: 'Milisegundos. Más rápido que un parpadeo.',
+    lede: 'Firefly vigila tu energía todo el tiempo. Nunca tocas un interruptor.',
     steps: [
       { t: '0 ms', h: 'Se va la CFE.', p: 'El inversor detecta la caída de la red, o un pico o baja de voltaje, y se desconecta de ella.' },
-      { t: '< 20 ms', h: 'Tu batería toma el control.', p: 'Más rápido de lo que parpadea un foco. Módems, computadoras y relojes ni lo notan.' },
-      { t: 'Horas', h: 'El sol la mantiene cargada.', p: 'Con paneles, la batería se recarga durante el día y aguanta la mayoría de los apagones largos.' },
+      { t: 'Milisegundos', h: 'Tu batería toma el control.', p: 'Tan rápido que la mayoría de módems, computadoras y relojes siguen funcionando.' },
+      { t: 'Horas', h: 'El sol la mantiene cargada.', p: 'Con paneles, la batería se recarga durante el día y extiende tu respaldo en apagones largos, según el sol y el uso.' },
       { t: 'Regresa la red', h: 'De vuelta a CFE, sin ruido.', p: 'Cuando la red regresa y se estabiliza, Firefly la retoma y recarga. Nada que reiniciar.' },
     ],
   },
@@ -222,8 +222,8 @@ const es: HomeCopy = {
     essentials: 'Solo esenciales',
     normal: 'Uso normal',
     hrs: '~{h} h',
-    warranty: 'Cada inversor y batería Firefly tiene garantía de 8 años, incluida instalación y soporte.',
-    fine: 'Garantía de 8 años con instalación y soporte. Autonomía estimada solo con batería (~25 kWh/día); con paneles, la mayoría de los apagones se superan por completo.',
+    warranty: 'Cada inversor y batería Firefly tiene garantía Firefly de 8 años, y nuestro trabajo de instalación está cubierto por 2 años.',
+    fine: 'Garantía de 8 años en inversor y batería; 2 años en la instalación. Autonomía estimada solo con batería (~25 kWh/día); los paneles pueden extenderla, según el sol y el uso.',
     cta: 'Quiero mi recomendación',
     inverters: [
       { key: 'k72', chip: '7.2 kW', name: 'Inversor Híbrido Firefly 7.2 kW', fit: 'Casas pequeñas, o los circuitos esenciales de una casa grande.', specs: ['7.2 kW continuos, 10.8 kW pico', 'Hasta 9 kW de paneles solares', '120/240 V: mueve bombas y A/C'] },
@@ -243,8 +243,8 @@ const es: HomeCopy = {
     featureAlt: 'Un inversor y una batería Firefly instalados al exterior, bajo una entrada de cantera techada en San Miguel, al atardecer',
     specs: [
       ['20 años', 'atendiendo hogares y negocios en todo México'],
-      ['Garantía de 8 años', 'en inversor y batería, incluida instalación y soporte'],
-      ['6,000+ ciclos', 'baterías LiFePO₄, hechas para uso diario'],
+      ['Garantía de 8 años', 'en inversor y batería, más 2 años en la instalación y soporte local'],
+      ['6,000+ ciclos', 'según el fabricante; baterías LiFePO₄ hechas para uso diario'],
       ['Crece contigo', 'agrega baterías, paneles o un generador cuando quieras'],
     ],
   },
@@ -253,7 +253,7 @@ const es: HomeCopy = {
     steps: [
       { h: 'Envía tu recibo o agenda una visita', p: 'Sube una foto de tu recibo de CFE o pide una visita. Dos minutos, sin compromiso.' },
       { h: 'Lo dimensionamos y te enviamos una propuesta', p: 'Leemos tu consumo real y diseñamos el sistema a partir de él: qué se queda encendido y por cuánto tiempo.' },
-      { h: 'Instalamos y seguimos contigo', p: 'Nuestro propio equipo local instala y configura todo, con garantía de 8 años y soporte.' },
+      { h: 'Instalamos y seguimos contigo', p: 'Nuestro propio equipo local instala y configura todo, con garantía de 8 años en el equipo y soporte local.' },
     ],
     cta: 'Empezar con mi recibo de CFE',
   },

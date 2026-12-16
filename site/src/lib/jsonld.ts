@@ -1,3 +1,4 @@
+import { LEGAL } from './legal';
 /**
  * Structured-data (JSON-LD) builders for the residential pages.
  * Specs only — no brand/model names on the Product, per content rules.
@@ -16,7 +17,8 @@ export function homeGraph(locale: Locale, site: URL | undefined) {
         '@type': ['LocalBusiness', 'Electrician'],
         '@id': `${base}#business`,
         name: 'Firefly Energy',
-        legalName: 'Nordic Electric',
+        legalName: LEGAL.legalName,
+        taxID: LEGAL.rfc,
         url,
         logo: new URL('/assets/brand/firefly-logo.svg', base).href,
         image: new URL('/og/firefly-og.jpg', base).href,
@@ -43,8 +45,8 @@ export function homeGraph(locale: Locale, site: URL | undefined) {
             : 'Home battery backup system',
         description:
           locale === 'es'
-            ? 'Respaldo automático de batería con 12 kW de potencia continua y 16 kWh de almacenamiento, listo para solar, con cambio en menos de 20 milisegundos.'
-            : 'Automatic battery backup with 12 kW of continuous power and 16 kWh of storage, solar-ready, switching over in under 20 milliseconds.',
+            ? 'Respaldo automático de batería con 12 kW de potencia continua y 16 kWh de almacenamiento, listo para solar, con cambio automático en milisegundos.'
+            : 'Automatic battery backup with 12 kW of continuous power and 16 kWh of storage, solar-ready, switching over automatically in milliseconds.',
         category: locale === 'es' ? 'Respaldo de energía solar' : 'Solar energy storage',
         additionalProperty: [
           {
@@ -56,11 +58,6 @@ export function homeGraph(locale: Locale, site: URL | undefined) {
             '@type': 'PropertyValue',
             name: locale === 'es' ? 'Almacenamiento' : 'Storage capacity',
             value: '16 kWh',
-          },
-          {
-            '@type': 'PropertyValue',
-            name: locale === 'es' ? 'Tiempo de cambio' : 'Switchover time',
-            value: '<20 ms',
           },
         ],
         areaServed: [

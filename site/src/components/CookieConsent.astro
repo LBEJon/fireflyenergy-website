@@ -1,0 +1,72 @@
+---
+// Cookie notice. Nothing that tracks loads until the visitor picks "Accept" (see Analytics.astro,
+// which exposes window.ffLoadTracking). The choice lives in localStorage 'ff-consent'
+// ('granted' | 'denied'); the footer's "Cookie preferences" button reopens this banner.
+// Reject is the same size, style and position weight as Accept, on purpose.
+import { legalHref } from '../lib/legal';
+import type { Locale } from '../lib/i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = locale === 'es'
+  ? { title: 'Cookies', body: 'Usamos cookies analíticas de Google sólo si las aceptas, para saber qué partes del sitio se usan. Sin tu permiso no cargamos ninguna herramienta de rastreo.', more: 'Más información', accept: 'Aceptar', reject: 'Rechazar', anchor: '8-cookies-y-tecnologías-de-rastreo' }
+  : { title: 'Cookies', body: 'We use Google analytics cookies only if you accept them, to learn which parts of the site get used. Without your permission we load no tracking tools.', more: 'Learn more', accept: 'Accept', reject: 'Reject', anchor: '8-cookies-and-tracking' };
+---
+<section class="cc" data-cc hidden aria-labelledby="cc-title" role="region">
+  <h2 id="cc-title" class="cc__title">{c.title}</h2>
+  <p class="cc__body">{c.body} <a href={`${legalHref(locale, 'privacy')}#${c.anchor}`}>{c.more}</a></p>
+  <div class="cc__actions">
+    <button type="button" class="cc__btn" data-cc-choice="denied">{c.reject}</button>
+    <button type="button" class="cc__btn" data-cc-choice="granted">{c.accept}</button>
+  </div>
+</section>
+
+<style>
+  .cc { position: fixed; z-index: 80; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); max-width: 30rem;
+    padding: 1.1rem 1.2rem; border-radius: 14px; background: #fbfbf7; color: #2a2d34; border: 1px solid #d5d8dd;
+    box-shadow: 0 18px 40px -12px rgb(11 13 16 / .45), 0 2px 6px rgb(11 13 16 / .12); font-family: var(--ff-sans, 'Archivo', sans-serif); }
+  .cc[hidden] { display: none; }
+  .cc__title { margin: 0 0 .35rem; font-size: 1rem; }
+  .cc__body { margin: 0; font-size: .92rem; line-height: 1.55; }
+  .cc__body a { color: #2a5d00; text-decoration: underline; }
+  .cc__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .9rem; }
+  .cc__btn { min-height: 44px; padding: .6rem 1rem; border-radius: 10px; border: 2px solid #2a2d34; background: #2a2d34; color: #fff;
+    font: inherit; font-weight: 700; cursor: pointer; transition: transform .2s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+  .cc__btn:hover { opacity: .88; }
+  .cc__btn:active { transform: scale(.98); }
+  .cc__btn:focus-visible, .cc__body a:focus-visible { outline: 3px solid #9ed500; outline-offset: 2px; }
+</style>
+
+<script>
+  const KEY = 'ff-consent';
+  const box = document.querySelector<HTMLElement>('[data-cc]');
+  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const w = window as unknown as { ffLoadTracking?: () => void };
+  if (box) {
+    if (!read()) box.hidden = false;
+    box.querySelectorAll<HTMLButtonElement>('[data-cc-choice]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const choice = b.dataset.ccChoice!;
+        const was = read();
+        try { localStorage.setItem(KEY, choice); } catch { /* private mode: choice lasts this page only */ }
+        box.hidden = true;
+        if (choice === 'granted') w.ffLoadTracking?.();
+        else if (was === 'granted') {
+          // Withdrawn: clear Google Analytics cookies and reload so the loaded tag is gone.
+          for (const c of document.cookie.split(';')) {
+            const name = c.split('=')[0].trim();
+            if (name.startsWith('_ga')) {
+              for (const domain of ['', `; domain=${location.hostname}`, `; domain=.${location.hostname.replace(/^www\./, '')}`]) {
+                document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
+              }
+            }
+          }
+          location.reload();
+        }
+      }),
+    );
+    document.querySelectorAll('[data-cookie-prefs]').forEach((el) =>
+      el.addEventListener('click', () => { box.hidden = false; box.querySelector<HTMLButtonElement>('[data-cc-choice]')?.focus(); }),
+    );
+  }
+</script>
