@@ -55,7 +55,7 @@ blockquote{background:#fff;border-left:5px solid #9ED500;margin:1rem 0;padding:.
 </tr>
 </tbody>
 </table>
-<p>The repo root also holds legacy static pages (<code>index.html</code>, <code>faq.html</code>, <code>es/</code>, <code>compare/</code>, <code>survey/</code>, <code>redesign/</code>, <code>mockups/</code>). Production (Cloudflare Workers) serves only <code>site/dist</code>, so they are not live there. <strong>Check the Netlify site <code>fireflysma</code>'s publish directory:</strong> if it serves the repo root, the old survey forms are public without any notice.</p>
+<p>The repo root also holds legacy static pages (<code>index.html</code>, <code>faq.html</code>, <code>es/</code>, <code>compare/</code>, <code>survey/</code>, <code>redesign/</code>, <code>mockups/</code>). Production (Cloudflare Workers) serves only <code>site/dist</code>, so they are not live there. <strong>The Netlify site <code>fireflysma</code> serves the repo root</strong> (confirmed: its deploy preview 404s on the new <code>/es/legal/</code> pages), so those old pages, including the survey forms, are public on netlify.app without any notice. Retire that site or point it at <code>site/dist</code>.</p>
 <h3>Forms and contact paths</h3>
 <table>
 <thead>
@@ -173,7 +173,7 @@ blockquote{background:#fff;border-left:5px solid #9ED500;margin:1rem 0;padding:.
 <li><strong>Public name.</strong> The old footer said "Firefly Energy by Nordic Electric"; the razón social is Nordic <strong>Elevators</strong>. Pick the public wording.</li>
 <li><strong>Image rights</strong> (section 4).</li>
 <li><strong>Default language.</strong> The site's default (root) is English, with Spanish under <code>/es/</code>. The legal texts say Spanish is binding. Making Spanish the root is a routing/SEO change for Jon to decide.</li>
-<li><strong>Preview safety.</strong> <code>site-lead</code> CORS allows <code>*.workers.dev</code> preview origins, so forms on a Workers preview would create real CRM leads. The Netlify deploy preview is not allowed by CORS, so its forms fail safely to the WhatsApp fallback.</li>
+<li><strong>Preview safety.</strong> <code>site-lead</code> CORS allows <code>*.workers.dev</code> preview origins, so forms on the Workers branch preview (the link to review this PR) create real CRM leads: look, don't submit. The Netlify deploy preview (<code>fireflysma</code>) builds the legacy repo-root site, not <code>site/</code>, so it shows none of the Astro site; retire it or point it at <code>site/dist</code>.</li>
 <li>Optional: self-host Google Fonts so no IP address goes to Google before consent.</li>
 <li>Optional a11y: the disabled residential submit button doesn't say why it's disabled; consider an inline hint.</li>
 </ol>
@@ -329,7 +329,6 @@ blockquote{background:#fff;border-left:5px solid #9ED500;margin:1rem 0;padding:.
 <li>Image provenance and licences (section 4) and homeowner consent for install photos.</li>
 <li>Whether installers/dealers are separate legal entities; which email provider handles sma@; where n8n runs.</li>
 <li>Current wording of the 2025 LFPDPPP's implementing rules and the competent authority's name (drafted from the law as published; lawyer to verify).</li>
-<li>Whether the Netlify preview build sets <code>PUBLIC_GA_ID</code> (irrelevant to safety: GA only ever loads on <code>fireflyenergy.mx</code>).</li>
 </ul>
 <h2>8. How this was tested</h2>
 <ul>

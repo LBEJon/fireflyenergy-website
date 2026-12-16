@@ -18,7 +18,7 @@
 | FAQ | `/es/faq/` | `/faq/` | None |
 | **New:** legal pages | `/es/legal/privacy/`, `/terms/`, `/warranty/`, `/deposits/` | same under `/legal/` | None |
 
-The repo root also holds legacy static pages (`index.html`, `faq.html`, `es/`, `compare/`, `survey/`, `redesign/`, `mockups/`). Production (Cloudflare Workers) serves only `site/dist`, so they are not live there. **Check the Netlify site `fireflysma`'s publish directory:** if it serves the repo root, the old survey forms are public without any notice.
+The repo root also holds legacy static pages (`index.html`, `faq.html`, `es/`, `compare/`, `survey/`, `redesign/`, `mockups/`). Production (Cloudflare Workers) serves only `site/dist`, so they are not live there. **The Netlify site `fireflysma` serves the repo root** (confirmed: its deploy preview 404s on the new `/es/legal/` pages), so those old pages, including the survey forms, are public on netlify.app without any notice. Retire that site or point it at `site/dist`.
 
 ### Forms and contact paths
 
@@ -74,7 +74,7 @@ No field was dropped: every field is either required to answer the request or al
 11. **Public name.** The old footer said "Firefly Energy by Nordic Electric"; the razón social is Nordic **Elevators**. Pick the public wording.
 12. **Image rights** (section 4).
 13. **Default language.** The site's default (root) is English, with Spanish under `/es/`. The legal texts say Spanish is binding. Making Spanish the root is a routing/SEO change for Jon to decide.
-14. **Preview safety.** `site-lead` CORS allows `*.workers.dev` preview origins, so forms on a Workers preview would create real CRM leads. The Netlify deploy preview is not allowed by CORS, so its forms fail safely to the WhatsApp fallback.
+14. **Preview safety.** `site-lead` CORS allows `*.workers.dev` preview origins, so forms on the Workers branch preview (the link to review this PR) create real CRM leads: look, don't submit. The Netlify deploy preview (`fireflysma`) builds the legacy repo-root site, not `site/`, so it shows none of the Astro site; retire it or point it at `site/dist`.
 15. Optional: self-host Google Fonts so no IP address goes to Google before consent.
 16. Optional a11y: the disabled residential submit button doesn't say why it's disabled; consider an inline hint.
 
@@ -133,7 +133,6 @@ Not changed: runtime figures (~24 h / ~14 h) are already labeled estimates; the 
 - Image provenance and licences (section 4) and homeowner consent for install photos.
 - Whether installers/dealers are separate legal entities; which email provider handles sma@; where n8n runs.
 - Current wording of the 2025 LFPDPPP's implementing rules and the competent authority's name (drafted from the law as published; lawyer to verify).
-- Whether the Netlify preview build sets `PUBLIC_GA_ID` (irrelevant to safety: GA only ever loads on `fireflyenergy.mx`).
 
 ## 8. How this was tested
 
