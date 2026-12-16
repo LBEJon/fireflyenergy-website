@@ -71,7 +71,7 @@ Our services are not directed at anyone under 18.
 
 ### Processors (providers that handle data on our behalf)
 
-We use providers that may only process your data on our instructions and with security safeguards: website hosting (Cloudflare), database and CRM (Supabase), automated CFE-bill reading (Anthropic), internal automation (n8n), messaging (WhatsApp, by Meta), email and, only with your consent, web analytics (Google). Some store data outside Mexico, mainly in the United States.
+We use providers that may only process your data on our instructions and with security safeguards: website hosting (Cloudflare), database and CRM (Supabase), automated CFE-bill reading (Anthropic), internal automation (n8n), messaging (WhatsApp, by Meta), email, web fonts (Google Fonts, which receives your IP address when the page loads) and, only with your consent, web analytics (Google). Some store data outside Mexico, mainly in the United States.
 
 ## 5. Your ARCO rights and how to exercise them
 

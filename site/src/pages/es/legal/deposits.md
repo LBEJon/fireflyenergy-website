@@ -19,6 +19,8 @@ El precio de la propuesta se mantiene firme si el contrato se firma dentro del p
 
 ## 2. Anticipo y pagos
 
+Salvo que tu contrato establezca un calendario distinto (por ejemplo, parcialidades o trabajos adicionales menores), los pagos son:
+
 | Momento | Pago |
 |---|---|
 | Al firmar el contrato | **Anticipo del 60 %** del precio total. Con él reservamos y pedimos tu equipo. |

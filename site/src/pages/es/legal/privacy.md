@@ -71,7 +71,7 @@ Nuestros servicios no están dirigidos a menores de 18 años.
 
 ### Encargados (proveedores que tratan datos por cuenta nuestra)
 
-Usamos proveedores que sólo pueden tratar tus datos siguiendo nuestras instrucciones y con medidas de seguridad: hospedaje del sitio (Cloudflare), base de datos y CRM (Supabase), lectura automatizada del recibo de CFE (Anthropic), automatización interna (n8n), mensajería (WhatsApp, de Meta), correo electrónico y, sólo con tu consentimiento, analítica web (Google). Algunos almacenan los datos fuera de México, principalmente en Estados Unidos.
+Usamos proveedores que sólo pueden tratar tus datos siguiendo nuestras instrucciones y con medidas de seguridad: hospedaje del sitio (Cloudflare), base de datos y CRM (Supabase), lectura automatizada del recibo de CFE (Anthropic), automatización interna (n8n), mensajería (WhatsApp, de Meta), correo electrónico, fuentes tipográficas (Google Fonts, que recibe tu dirección IP al cargar la página) y, sólo con tu consentimiento, analítica web (Google). Algunos almacenan los datos fuera de México, principalmente en Estados Unidos.
 
 ## 5. Tus derechos ARCO y cómo ejercerlos
 

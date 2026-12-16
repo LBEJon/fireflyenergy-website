@@ -40,7 +40,12 @@ export function buildLeadRow(p, meta = {}) {
 
   // Carry the WhatsApp flag alongside the rest of the config jsonb for n8n.
   const baseConfig = p.config && typeof p.config === 'object' ? p.config : {};
-  const config = { ...baseConfig, whatsapp_is_same: !!p.whatsapp };
+  // Privacy-notice acknowledgment is enforced in the browser; a crafted POST can skip it, so the
+  // server records whether it was given instead of trusting the form. Flag, not reject: a page
+  // cached from before the consent rollout must not lose a real lead.
+  // ponytail: flag only; reject here once every live page sends config.consent.
+  const ack = baseConfig.consent?.privacy_notice_ack === true;
+  const config = { ...baseConfig, whatsapp_is_same: !!p.whatsapp, privacy_ack_missing: !ack };
 
   return {
     name,

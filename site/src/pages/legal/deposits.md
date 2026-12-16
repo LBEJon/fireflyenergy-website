@@ -19,6 +19,8 @@ The proposal price stays firm if the agreement is signed within the validity per
 
 ## 2. Deposit and payments
 
+Unless your agreement sets a different schedule (for example, instalments or small add-on work), payments are:
+
 | When | Payment |
 |---|---|
 | On signing the agreement | **60% deposit** of the total price. It reserves and orders your equipment. |

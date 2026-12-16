@@ -52,10 +52,10 @@ const c = locale === 'es'
         box.hidden = true;
         if (choice === 'granted') w.ffLoadTracking?.();
         else if (was === 'granted') {
-          // Withdrawn: clear Google Analytics cookies and reload so the loaded tag is gone.
+          // Withdrawn: clear analytics/ads cookies and reload so the loaded tag is gone.
           for (const c of document.cookie.split(';')) {
             const name = c.split('=')[0].trim();
-            if (name.startsWith('_ga')) {
+            if (/^(_ga|_gcl|_fbp)/.test(name)) { // GA4 today; Ads/Pixel cookies if those IDs are ever set
               for (const domain of ['', `; domain=${location.hostname}`, `; domain=.${location.hostname.replace(/^www\./, '')}`]) {
                 document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
               }
