@@ -1,5 +1,6 @@
 ---
 import { t, type Locale } from '../../lib/i18n';
+import FormConsent from '../FormConsent.astro';
 
 interface Props {
   locale: Locale;
@@ -90,6 +91,7 @@ const tariffOpts = ['o1', 'o2', 'o3', 'o4', 'o5'] as const;
         </label>
       </div>
 
+      <FormConsent locale={locale} native />
       <p class="ind-form__note">{t(locale, 'industrial.form.required_note')}</p>
 
       <button type="submit" class="ff-btn ff-btn--green" data-submit>
@@ -120,6 +122,7 @@ const tariffOpts = ['o1', 'o2', 'o3', 'o4', 'o5'] as const;
 <script>
   import { submitLead, type LeadPayload } from '../../lib/leadClient';
   import { buildWaSuccessHref } from '../../lib/waLink';
+  import { readConsent } from '../../lib/consent';
 
   const form = document.querySelector<HTMLFormElement>('[data-assessment-form]');
   if (form) {
@@ -159,7 +162,7 @@ const tariffOpts = ['o1', 'o2', 'o3', 'o4', 'o5'] as const;
           monthly_spend: get('monthly_spend'),
           tariff: get('tariff'),
         },
-        config: null,
+        config: { consent: readConsent(form).consent },
         locale,
         hp,
       };
@@ -240,14 +243,15 @@ const tariffOpts = ['o1', 'o2', 'o3', 'o4', 'o5'] as const;
     font-size: var(--fs-body);
     color: var(--ff-ink);
     background: var(--ff-paper);
-    border: 1px solid var(--ff-line);
+    border: 1px solid var(--ff-field-line);
     border-radius: var(--r-sm);
     padding: 0.7rem 0.9rem;
     width: 100%;
+    box-sizing: border-box;
   }
   .ind-form__field input:focus,
   .ind-form__field select:focus {
-    outline: 2px solid var(--ff-green);
+    outline: 3px solid var(--ff-ink); /* lime on white is ~1.7:1, under the 3:1 a focus ring needs */
     outline-offset: 1px;
     border-color: var(--ff-green);
   }

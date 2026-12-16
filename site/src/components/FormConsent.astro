@@ -1,0 +1,35 @@
+---
+// Short privacy notice + required acknowledgment + separate, unticked marketing opt-in.
+// Read by lib/consent.ts; every lead form renders one of these right above its submit button.
+import { legalCopy, legalHref } from '../lib/legal';
+import type { Locale } from '../lib/i18n';
+
+interface Props { locale: Locale; /** Use native `required` (forms that call checkValidity). */ native?: boolean }
+const { locale, native = false } = Astro.props;
+const c = legalCopy[locale];
+const newTab = locale === 'es' ? '(se abre en una pestaña nueva)' : '(opens in a new tab)';
+---
+<div class="fc">
+  <p class="fc__short">
+    {c.short} <a href={legalHref(locale, 'privacy')} target="_blank" rel="noopener">{c.shortLink}<span class="fc__sr"> {newTab}</span></a>.
+  </p>
+  <label class="fc__check">
+    <input type="checkbox" data-consent-ack required={native} aria-required="true" />
+    <span>{c.ack} <span aria-hidden="true">*</span></span>
+  </label>
+  <label class="fc__check">
+    <input type="checkbox" data-consent-mkt />
+    <span>{c.marketing}</span>
+  </label>
+</div>
+
+<style>
+  .fc { margin: 1rem 0 .25rem; display: grid; gap: .6rem; text-align: left; }
+  .fc__short { margin: 0; font-size: .85rem; line-height: 1.5; color: inherit; opacity: .9; }
+  .fc__short a { color: inherit; text-decoration: underline; font-weight: 600; }
+  .fc__short a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+  .fc__check { display: flex; align-items: flex-start; gap: .55rem; font-size: .9rem; line-height: 1.45; cursor: pointer; }
+  .fc__check input { flex: none; width: 1.15rem; height: 1.15rem; margin: .12rem 0 0; accent-color: #2a2d34; cursor: pointer; }
+  .fc__check input:focus-visible { outline: 3px solid #2a2d34; outline-offset: 2px; }
+  .fc__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

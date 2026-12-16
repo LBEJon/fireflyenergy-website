@@ -1,0 +1,343 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Firefly — Mexico legal-compliance audit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Archivo+Narrow:wght@700&display=swap">
+<style>body{font-family:Archivo,sans-serif;background:#F8F9F4;color:#2A2D34;line-height:1.65;margin:0}main{max-width:62rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+h1{font-family:'Archivo Narrow',sans-serif;font-size:2.6rem;letter-spacing:-.02em;line-height:1.1;border-bottom:6px solid #9ED500;padding-bottom:.6rem}
+h2{margin-top:2.6rem;padding-left:.6rem;border-left:5px solid #9ED500}table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0;background:#fff}
+th,td{border:1px solid #d5d8dd;padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:#2A2D34;color:#fff}code{background:#eef0ea;padding:.05rem .3rem;border-radius:4px;font-size:.88em}
+blockquote{background:#fff;border-left:5px solid #9ED500;margin:1rem 0;padding:.5rem 1rem}a{color:#4F6B00}</style><main><h1>fireflyenergy.mx: Mexico legal-compliance audit and gap list</h1>
+<p><strong>Borrador: pendiente de revisión por abogado / Draft for review by a Mexican lawyer.</strong> This is an engineering audit, not legal advice.</p>
+<ul>
+<li>Date: 2026-12-15. Branch <code>feat/mx-legal-compliance-preview</code> (draft PR, not merged, not deployed).</li>
+<li>Business details used: Nordic Elevators, S.A.S. de C.V. · trade name Firefly Energy · RFC NEL2407033Y5 · Carretera a La Cieneguita Km 3, La Cieneguita, C.P. 37896, San Miguel de Allende, Guanajuato · +52 415 180 5030 · <a href="mailto:sma@fireflyenergy.mx">sma@fireflyenergy.mx</a> (source: CRM <code>src/server/services/commit/installer.ts</code>).</li>
+<li>Policy terms read from the CRM agreement (<code>src/server/services/commit/contract-terms.ts</code>, <code>contract-facts.ts</code>, <code>schedule.ts</code>, <code>warranty-policy.ts</code> on origin/main, read only) and the live CRM product table (read-only SELECT).</li>
+</ul>
+<h2>1. Inventory</h2>
+<h3>Pages (built from <code>site/</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>ES</th>
+<th>EN</th>
+<th>Personal data collected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home</td>
+<td><code>/es/</code></td>
+<td><code>/</code></td>
+<td>None directly; WhatsApp, phone and email links</td>
+</tr>
+<tr>
+<td>Calculator (assessment)</td>
+<td><code>/es/calculator/</code></td>
+<td><code>/calculator/</code></td>
+<td>CFE bill upload, proposal form, site-visit form</td>
+</tr>
+<tr>
+<td>Business</td>
+<td><code>/es/industrial/</code></td>
+<td><code>/industrial/</code></td>
+<td>Business assessment form</td>
+</tr>
+<tr>
+<td>FAQ</td>
+<td><code>/es/faq/</code></td>
+<td><code>/faq/</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>New:</strong> legal pages</td>
+<td><code>/es/legal/privacy/</code>, <code>/terms/</code>, <code>/warranty/</code>, <code>/deposits/</code></td>
+<td>same under <code>/legal/</code></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>The repo root also holds legacy static pages (<code>index.html</code>, <code>faq.html</code>, <code>es/</code>, <code>compare/</code>, <code>survey/</code>, <code>redesign/</code>, <code>mockups/</code>). Production (Cloudflare Workers) serves only <code>site/dist</code>, so they are not live there. <strong>The Netlify site <code>fireflysma</code> serves the repo root</strong> (confirmed: its deploy preview 404s on the new <code>/es/legal/</code> pages), so those old pages, including the survey forms, are public on netlify.app without any notice. Retire that site or point it at <code>site/dist</code>.</p>
+<h3>Forms and contact paths</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Fields</th>
+<th>Needed?</th>
+<th>Where it goes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CFE bill upload (calculator step 1, optional)</td>
+<td>Bill image/PDF: holder name, address, service no., meter no., tariff, usage history, amounts</td>
+<td>Yes for sizing; optional (manual kWh entry exists)</td>
+<td><code>site-cfe-parse</code> → CRM storage → Anthropic API reads it</td>
+</tr>
+<tr>
+<td>Proposal form (calculator step 5)</td>
+<td>Name (req.), phone + country code and/or email (one req.), "this number has WhatsApp" flag, plus the assessment answers</td>
+<td>Yes, all</td>
+<td><code>site-lead</code> → Supabase <code>site_lead</code> (+ IP for rate limit) → n8n ping and Fable CRM intake</td>
+</tr>
+<tr>
+<td>Site-visit form (calculator door B)</td>
+<td>Same as above + area/neighborhood (optional) + free-text note (optional)</td>
+<td>Yes; both extras optional and needed for a visit</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Business form (<code>/industrial</code>)</td>
+<td>Company, name, facility type, monthly CFE spend range, tariff (optional), one contact field</td>
+<td>Yes; spend range is company data, could be made optional</td>
+<td>same</td>
+</tr>
+<tr>
+<td>WhatsApp links (nav bubble, mobile bar, footer, success screens, dealers)</td>
+<td>Opens wa.me; some prefill a message with the visitor's name (after they submitted)</td>
+<td>n/a</td>
+<td>Meta / WhatsApp</td>
+</tr>
+<tr>
+<td>Dealer inquiry</td>
+<td><strong>There is no dealer form</strong>: WhatsApp link with a prefilled message and a <code>mailto:</code> link</td>
+<td>n/a</td>
+<td>WhatsApp / email</td>
+</tr>
+</tbody>
+</table>
+<p>No field was dropped: every field is either required to answer the request or already optional. The one candidate is the business form's <em>monthly spend</em> (required today); it is company data, not personal data. Jon can make it optional.</p>
+<h3>Analytics, pixels, embeds and cookies</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Before</th>
+<th>In this preview</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Analytics 4 (<code>G-9J8DG3FW7Y</code>, set in <code>wrangler.toml</code>)</td>
+<td>Loaded on every production page view <strong>before any consent</strong>; sets <code>_ga</code>, <code>_ga_*</code> (2 years)</td>
+<td>Loads only after "Accept"; verified on a simulated <code>fireflyenergy.mx</code> host: 0 tracking requests before a choice and after Reject, <code>gtag/js</code> only after Accept</td>
+</tr>
+<tr>
+<td>Google Ads, Meta Pixel</td>
+<td>Code present, no IDs configured, so not loaded</td>
+<td>Same, and now consent-gated too</td>
+</tr>
+<tr>
+<td>Google Fonts</td>
+<td>Loaded from Google on every page (IP address goes to Google; no cookies)</td>
+<td>Unchanged; disclosed in the notice. Optional fix: self-host</td>
+</tr>
+<tr>
+<td>Video / embeds</td>
+<td>Hero film self-hosted; no YouTube/Maps/iframes</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Local storage</td>
+<td>none</td>
+<td><code>ff-consent</code> (essential, records the cookie choice)</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Gap list</h2>
+<h3>Fixed in the preview</h3>
+<ol>
+<li><strong>No privacy notice.</strong> Added the full <em>Aviso de privacidad integral</em> (ES binding + EN), drafted under the LFPDPPP published 20 March 2025: identity and domicile, data per form, express consent for financial/property data (CFE amounts, payments), primary and secondary purposes, refusal mechanism, transfers (CFE, installers/dealers, manufacturers, authorities), processors (Cloudflare, Supabase, Anthropic, n8n, WhatsApp, email, Google), ARCO + revocation + limitation, opt-out list and REPEP, retention, security, cookies and how to disable them, changes.</li>
+<li><strong>No short notice beside forms.</strong> Added a short notice with a link to the full notice above the submit button of all three forms, and a separate notice under the CFE-bill upload.</li>
+<li><strong>No privacy acknowledgment.</strong> A required "I have read and accept the Privacy notice" checkbox on all three forms; submit stays disabled (residential) or fails native validation (business) until it is ticked. The "message us on WhatsApp" link used to silently save a half-filled form; it now saves nothing without the acknowledgment.</li>
+<li><strong>No separate marketing consent.</strong> A separate, unticked opt-in for WhatsApp/email marketing. Both choices travel with the lead as <code>config.consent</code> (<code>privacy_notice_ack</code>, <code>marketing_opt_in</code>, <code>notice_version</code>, <code>at</code>), so no edge-function change or deploy is needed.</li>
+<li><strong>Tracking before consent.</strong> Cookie banner with Reject and Accept as equal buttons; nothing loads before a choice; "Cookie preferences" in every footer reopens it; withdrawing consent deletes the <code>_ga</code> cookies and reloads.</li>
+<li><strong>Footer missing legal identity.</strong> Every page's footer now shows trade name, legal name, RFC, address, phone, email, the four legal links and cookie preferences. The copyright names the legal entity. The structured data (schema.org) said <code>legalName: "Nordic Electric"</code>; it now says Nordic Elevators, S.A.S. de C.V. with the RFC.</li>
+<li><strong>No terms, warranty or deposit policy.</strong> Drafted Terms of service, Warranty (8-year), and Deposits/cancellations/refunds, ES + EN, each marked as a draft for a lawyer.</li>
+<li><strong>Warranty over-claim.</strong> The site said "8-year warranty <em>including installation</em>". The agreement gives an 8-year <strong>Firefly</strong> warranty on inverter and battery (confirmed: every active inverter and battery in the CRM has <code>firefly_warranty_years = 8</code>) and <strong>2 years</strong> on installation parts and workmanship from commissioning (<code>INSTALL_WARRANTY_YEARS = 2</code>). All copy and the FAQ table now say that.</li>
+<li><strong>Unbacked claims softened</strong> (full list in section 3).</li>
+<li><strong>Amounts and IVA.</strong> The only amounts on the site are the business form's monthly-spend ranges; the label now says they include IVA, as on the CFE bill. No prices appear anywhere.</li>
+<li><strong>Server-side consent record (bot:Reviewer).</strong> The acknowledgment was only enforced in the browser. <code>site-lead</code> (<code>supabase/functions/site-lead/lead.mjs</code>) now sets <code>config.privacy_ack_missing</code> on any lead that arrives without <code>config.consent.privacy_notice_ack === true</code>, and keeps the consent block (with <code>notice_version</code>). It flags rather than rejects, so a page cached from before the rollout can't lose a real lead. <strong>This needs a separate Supabase function deploy</strong>: merging the site doesn't ship it. Switch to rejecting once every live page sends consent.</li>
+<li><strong>Review follow-ups:</strong> Google Fonts is now named in the privacy notice's providers list. The deposit page now says "unless your agreement sets a different schedule" (the CRM bills add-ons under US$500 at 100% on signing). Withdrawing consent also clears <code>_gcl_*</code> and <code>_fbp</code> cookies, in case Ads or the Pixel are ever turned on.</li>
+<li><strong>Accessibility.</strong> Form-field borders were 1.2:1 against the page (WCAG 1.4.11 needs 3:1); now 3.6:1 via a new <code>--ff-field-line</code> token. The business form's focus ring was lime on white (1.7:1); now ink. Business-form inputs overflowed their grid cell at desktop width (missing <code>box-sizing</code>); fixed. New controls have visible labels, real checkboxes, keyboard focus styles, 44px buttons, and links that open a new tab say so to screen readers. The mobile action bar no longer covers the footer's legal line.</li>
+</ol>
+<h3>Needs Jon or a lawyer</h3>
+<p><strong>First:</strong> deploy the <code>site-lead</code> change (the server-side consent item above) to Supabase when the site goes live, and have the CRM intake read <code>config.privacy_ack_missing</code>.</p>
+<ol>
+<li><strong>Lawyer review of every draft</strong>, in particular: article references and the name of the data-protection authority under the 2025 law; the ARCO deadlines used (20 business days to answer, 15 to carry out); and whether CFE consumption and billed amounts count as financial/property data that needs <strong>express consent before the upload</strong> (today the bill is uploaded at step 1 and read by the CRM/Anthropic, while the checkbox comes at step 5). If yes, add a consent checkbox at the upload.</li>
+<li><strong>Cancellation is not in the agreement.</strong> The CRM contract has no cancellation or refund clause. The draft policy proposes: free cancellation within 5 business days of signing (LFPC art. 56 for off-premises sales likely applies to agreements signed at the customer's home or online), deposit refund less documented costs before delivery, no unilateral cancellation after delivery, and full refund when Firefly can't perform. Jon must decide those rules and the CRM contract needs a matching clause.</li>
+<li><strong>Blanks to fill:</strong> warranty response time <strong>[2 business days]</strong>, refund time <strong>[15 business days]</strong>, lead retention <strong>[24 months]</strong>.</li>
+<li><strong>Warranty exclusion vs. marketing.</strong> The agreement excludes "electrical surge" damage while the site sells protection from voltage spikes. The draft narrows it to "surges outside the equipment's specifications"; the agreement should match.</li>
+<li><strong>IVA in the agreement (tax risk).</strong> USD agreements say "This transaction is not subject to IVA and no tax invoice (CFDI) will be issued." Have the accountant confirm; the site now only promises that each proposal states whether IVA is included.</li>
+<li><strong>Marketing opt-in reaches the CRM only as data.</strong> <code>config.consent.marketing_opt_in</code> is stored with each lead, but the Fable CRM intake doesn't map it yet; until it does, staff must not send marketing to leads without that flag.</li>
+<li><strong>Installers/dealers.</strong> If the teams who install are independent companies, the notice's transfer table is right and each needs a data-processing or confidentiality agreement; if they are Firefly staff, delete that row.</li>
+<li><strong>Processor agreements and international transfers</strong> (Supabase, Anthropic, Cloudflare, Meta, Google, the email provider): confirm each has terms covering Mexican personal data.</li>
+<li><strong>"20 years serving Mexico"</strong> is confirmed in PRODUCT.md, but the legal entity's RFC shows it was incorporated in July 2024. Make sure the claim is framed as the team's experience or can be documented (PROFECO misleading-advertising risk).</li>
+<li><strong>Spec sources.</strong> Restore an exact switchover figure (for example "≤ 10 ms in UPS mode") only with the inverter datasheet transfer time; "6,000+ cycles" needs the battery datasheet (now worded "manufacturer-rated").</li>
+<li><strong>Public name.</strong> The old footer said "Firefly Energy by Nordic Electric"; the razón social is Nordic <strong>Elevators</strong>. Pick the public wording.</li>
+<li><strong>Image rights</strong> (section 4).</li>
+<li><strong>Default language.</strong> The site's default (root) is English, with Spanish under <code>/es/</code>. The legal texts say Spanish is binding. Making Spanish the root is a routing/SEO change for Jon to decide.</li>
+<li><strong>Preview safety.</strong> <code>site-lead</code> CORS allows <code>*.workers.dev</code> preview origins, so forms on the Workers branch preview (the link to review this PR) create real CRM leads: look, don't submit. The Netlify deploy preview (<code>fireflysma</code>) builds the legacy repo-root site, not <code>site/</code>, so it shows none of the Astro site; retire it or point it at <code>site/dist</code>.</li>
+<li>Optional: self-host Google Fonts so no IP address goes to Google before consent.</li>
+<li>Optional a11y: the disabled residential submit button doesn't say why it's disabled; consider an inline hint.</li>
+</ol>
+<h2>3. Claims changed</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meta description (ES/EN)</td>
+<td>"Under 20 ms switchover, 8-year warranty."</td>
+<td>"Automatic switchover in milliseconds, 8-year warranty on inverter and battery."</td>
+</tr>
+<tr>
+<td>Hero subhead</td>
+<td>"…carry on in under 20 milliseconds."</td>
+<td>"…carry on, switching over automatically in milliseconds."</td>
+</tr>
+<tr>
+<td>Hero trust chip</td>
+<td>"8-year warranty incl. installation &#x26; support"</td>
+<td>"8-year warranty on inverter &#x26; battery"</td>
+</tr>
+<tr>
+<td>Inside-the-system copy</td>
+<td>"switches over in under 20 milliseconds"</td>
+<td>"switches over automatically in milliseconds"</td>
+</tr>
+<tr>
+<td>Energy-flow label</td>
+<td>"The brain: switches in under 20 ms"</td>
+<td>"The brain: switches over in milliseconds"</td>
+</tr>
+<tr>
+<td>Energy-flow step 1</td>
+<td>"In under 20 ms the inverter moves the whole house… Nobody notices."</td>
+<td>"In milliseconds the inverter moves the backed-up circuits… Most people never notice."</td>
+</tr>
+<tr>
+<td>Handoff title / lede</td>
+<td>"Twenty milliseconds. Faster than a blink." / "checks your power 60 times a second"</td>
+<td>"Milliseconds. Faster than a blink." / "watches your power constantly"</td>
+</tr>
+<tr>
+<td>Handoff step 2</td>
+<td>"&#x3C; 20 ms … Faster than lights can flicker. Modems, computers and clocks don't notice."</td>
+<td>"Milliseconds … Fast enough that most modems, computers and clocks keep running."</td>
+</tr>
+<tr>
+<td>Handoff step 3</td>
+<td>"rides out most long outages"</td>
+<td>"stretches your backup through long outages, depending on sun and use"</td>
+</tr>
+<tr>
+<td>System builder warranty + fine print</td>
+<td>"8-year warranty, including installation and support" / "with solar, most outages are ridden out entirely"</td>
+<td>"8-year Firefly warranty; installation covered for 2 years" / "solar can extend them, depending on sun and use"</td>
+</tr>
+<tr>
+<td>Proof stats</td>
+<td>"8-year warranty on inverter and battery, including installation and support"; "6,000+ cycles LiFePO₄"</td>
+<td>"…plus 2 years on installation and local support"; "6,000+ cycles, manufacturer-rated LiFePO₄"</td>
+</tr>
+<tr>
+<td>Install step</td>
+<td>"backed by an 8-year warranty and support"</td>
+<td>"backed by an 8-year equipment warranty and local support"</td>
+</tr>
+<tr>
+<td>FAQ: system operation</td>
+<td>"monitoring it 60 times per second"</td>
+<td>"continuously monitoring it"</td>
+</tr>
+<tr>
+<td>FAQ: CFE bill</td>
+<td>(no caveat)</td>
+<td>Adds: savings are estimates, depend on usage, weather and CFE tariffs, not guaranteed</td>
+</tr>
+<tr>
+<td>FAQ: warranty table</td>
+<td>Inverter/battery "parts, labor and after-sales support"; panels "typically 25 years"</td>
+<td>Firefly warranty rows + new "Installation workmanship: 2 years" row; panels "typically 15–25 years (manufacturer)"; link to the full warranty</td>
+</tr>
+<tr>
+<td>Structured data</td>
+<td>"switching over in under 20 milliseconds" + <code>Switchover time: &#x3C;20 ms</code></td>
+<td>"switching over automatically in milliseconds"; property removed</td>
+</tr>
+<tr>
+<td>Unused legacy keys (<code>en.json</code>/<code>es.json</code>: hero chip, trust stat, flow step, defense stats)</td>
+<td>"&#x3C;20ms"</td>
+<td>"milliseconds" (kept consistent; not rendered today)</td>
+</tr>
+</tbody>
+</table>
+<p>Not changed: runtime figures (~24 h / ~14 h) are already labeled estimates; the FAQ's tariff explanation ("excedente can be 3–4× more expensive") reflects CFE's published tariff tiers but should be re-checked against the current Tarifa 1 schedule.</p>
+<h2>4. Reviews, testimonials and images</h2>
+<ul>
+<li><strong>Testimonials/reviews:</strong> none on any live page (PRODUCT.md: "No real testimonials yet"). Nothing to flag.</li>
+<li><strong>Images whose rights are unclear:</strong>
+<ul>
+<li>Hero film and its stills (<code>assets/video/hero*.mp4</code>, <code>hero-start.webp</code>, <code>hero-end*.webp</code>): AI-generated (Higgsfield) with real product photos composited in. Confirm the Higgsfield plan grants commercial use.</li>
+<li><code>assets/photos/hero-dusk*.{jpg,webp}</code> (closing section background), <code>industrial-hero.*</code> (home business teaser and <code>/industrial</code>), <code>install-exterior.webp</code>, <code>install-entry.webp</code>, <code>proof-*.jpg</code>, <code>sma-grid-on.jpg</code>: origin not recorded in the repo (photo or generated?).</li>
+<li><code>assets/equipment/installs/install-1..5</code>: real customer installs. Confirm each homeowner agreed to their home being shown (image and privacy).</li>
+<li><code>assets/equipment/lineup/*.webp</code>, <code>inverter-12kw.png</code>, <code>battery-16kwh.png</code>, <code>diagram/*.webp</code>: confirm they are Firefly's own or supplier images Firefly may use.</li>
+</ul>
+</li>
+</ul>
+<h2>5. Accessibility check (WCAG 2.2 AA, this pass)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alt text</td>
+<td>Meaningful images have alt text (install photos, closing frame, hero film has an aria description). Decorative images (<code>alt=""</code>) sit inside labelled groups. The four install photos share one alt text; distinct descriptions would be better.</td>
+</tr>
+<tr>
+<td>Contrast</td>
+<td>Body text, footer (8.7:1), legal pages (≥ 6:1), consent banner and links pass. Field borders and the business focus ring fixed (see gap 11).</td>
+</tr>
+<tr>
+<td>Keyboard</td>
+<td>Banner buttons, footer "Cookie preferences" button, checkboxes and legal-page tabs are native controls with visible focus.</td>
+</tr>
+<tr>
+<td>Labels</td>
+<td>Every new control has a visible text label; the required checkbox is marked <code>*</code> and <code>aria-required</code>.</td>
+</tr>
+<tr>
+<td>Button text</td>
+<td>"Aceptar / Rechazar", "Enviar mis datos", "Solicitar mi evaluación" are explicit.</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Short notice (aviso simplificado), as shown beside each form</h2>
+<blockquote>
+<p><strong>ES:</strong> Nordic Elevators, S.A.S. de C.V. (Firefly Energy) usará tus datos para preparar tu propuesta y contactarte sobre ella. Puedes ejercer tus derechos ARCO y conocer el aviso completo en nuestro Aviso de privacidad. ☐ He leído y acepto el Aviso de privacidad. * ☐ Quiero recibir novedades y promociones de Firefly por WhatsApp o correo (opcional, puedes darte de baja cuando quieras).</p>
+<p><strong>EN:</strong> Nordic Elevators, S.A.S. de C.V. (Firefly Energy) will use your details to prepare your proposal and contact you about it. You can exercise your ARCO rights and read the full notice in our Privacy notice. ☐ I have read and accept the Privacy notice. * ☐ Send me Firefly news and offers by WhatsApp or email (optional; unsubscribe any time).</p>
+</blockquote>
+<h2>7. Could not confirm</h2>
+<ul>
+<li>Datasheet figures for switchover time and battery cycle life (no datasheet in the website repo or CRM product specs).</li>
+<li>Image provenance and licences (section 4) and homeowner consent for install photos.</li>
+<li>Whether installers/dealers are separate legal entities; which email provider handles sma@; where n8n runs.</li>
+<li>Current wording of the 2025 LFPDPPP's implementing rules and the competent authority's name (drafted from the law as published; lawyer to verify).</li>
+</ul>
+<h2>8. How this was tested</h2>
+<ul>
+<li><code>npm run build</code> (16 pages) and <code>vitest</code> (56 tests, incl. new <code>consent.test.ts</code>) pass.</li>
+<li>Playwright against a local build with all outbound requests blocked except fonts: proposal submit is disabled until the acknowledgment is ticked (ES/EN, 390/1280).</li>
+<li>Consent: the built site served under a simulated <code>https://fireflyenergy.mx</code> origin, every third-party request recorded and aborted. Before choice: 0. After Reject and reload: 0. After Accept: <code>googletagmanager.com/gtag/js</code>.</li>
+<li>No form was submitted to any real endpoint.</li>
+<li>Screenshots: <code>docs/compliance-preview/</code> (<code>{es,en}-{390,1280}-*.png</code>).</li>
+</ul></main></html>

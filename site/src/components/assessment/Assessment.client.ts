@@ -11,6 +11,7 @@ import {
 } from '../../lib/assessment';
 import { uploadCfePages, cfeFailureNoticeKey, MAX_BILL_PAGES, type CfePagesResult } from '../../lib/cfeUploadClient';
 import { submitLead, type LeadPayload } from '../../lib/leadClient';
+import { readConsent } from '../../lib/consent';
 import { t, type Locale } from '../../lib/i18n';
 import { buildWaSuccessHref } from '../../lib/waLink';
 
@@ -610,15 +611,16 @@ export function initAssessment(root: HTMLElement): void {
       segment: 'residential',
       locale,
       answers,
-      config: { selectedTier: null, tiers: [] }, // unchanged shape for site-lead; no tiers are computed
+      config: { selectedTier: null, tiers: [], consent: readConsent(captureForm ?? root).consent }, // no tiers are computed
       hp: hpInput?.value ?? '',
     };
   }
   function syncSubmit() {
     if (!submitBtn) return;
     const v = captureValues();
-    submitBtn.disabled = !(v.name.length > 0 && hasContact(v.phone ?? '', v.email ?? ''));
+    submitBtn.disabled = !(v.name.length > 0 && hasContact(v.phone ?? '', v.email ?? '') && readConsent(captureForm ?? root).ok);
   }
+  captureForm?.addEventListener('change', syncSubmit);
   nameInput?.addEventListener('input', syncSubmit);
   phoneInput?.addEventListener('input', syncSubmit);
   emailInput?.addEventListener('input', syncSubmit);
@@ -627,6 +629,7 @@ export function initAssessment(root: HTMLElement): void {
     e.preventDefault();
     // Honeypot tripped → swallow without submitting (bot, not a person).
     if (hpInput?.value) return;
+    if (!readConsent(captureForm ?? root).ok) return; // no lead without the privacy-notice acknowledgment
     if (submitBtn) submitBtn.disabled = true;
     const payload = buildCapturePayload();
     const res = await submitLead(baseUrl, payload);
@@ -646,7 +649,7 @@ export function initAssessment(root: HTMLElement): void {
   // Best-effort save (fire-and-forget) of whatever they've entered, then let the
   // link open WhatsApp in its new tab. Only saves if there's a name + contact.
   softWa?.addEventListener('click', () => {
-    if (hpInput?.value) return;
+    if (hpInput?.value || !readConsent(captureForm ?? root).ok) return; // no silent save without consent
     const payload = buildCapturePayload();
     if (payload.name && hasContact(payload.phone ?? '', payload.email ?? '')) {
       void submitLead(baseUrl, payload);
@@ -704,15 +707,16 @@ export function initAssessment(root: HTMLElement): void {
           location: svLocation?.value.trim() || undefined,
           note: svMessage?.value.trim() || undefined,
         },
-        config: { siteVisitRequested: true },
+        config: { siteVisitRequested: true, consent: readConsent(svForm ?? svRoot).consent },
         hp: svHp?.value ?? '',
       };
     }
     const svSync = () => {
       if (!svSubmit) return;
       const v = svValues();
-      svSubmit.disabled = !(v.name.length > 0 && hasContact(v.phone ?? '', v.email ?? ''));
+      svSubmit.disabled = !(v.name.length > 0 && hasContact(v.phone ?? '', v.email ?? '') && readConsent(svForm ?? svRoot).ok);
     };
+    svForm?.addEventListener('change', svSync);
     svName?.addEventListener('input', svSync);
     svPhone?.addEventListener('input', svSync);
     svEmail?.addEventListener('input', svSync);
@@ -730,6 +734,7 @@ export function initAssessment(root: HTMLElement): void {
     svForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (svHp?.value) return; // honeypot
+      if (!readConsent(svForm ?? svRoot).ok) return; // no lead without the privacy-notice acknowledgment
       if (svSubmit) svSubmit.disabled = true;
       const payload = buildSvPayload();
       const res = await submitLead(baseUrl, payload);
@@ -747,7 +752,7 @@ export function initAssessment(root: HTMLElement): void {
 
     // Soft WhatsApp link: best-effort save of the partially-filled form first.
     svSoftWa?.addEventListener('click', () => {
-      if (svHp?.value) return;
+      if (svHp?.value || !readConsent(svForm ?? svRoot).ok) return; // no silent save without consent
       const payload = buildSvPayload();
       if (payload.name && hasContact(payload.phone ?? '', payload.email ?? '')) {
         void submitLead(baseUrl, payload);

@@ -56,7 +56,7 @@ export const faqData: Record<Locale, FaqContent> = {
             q: 'How does the Firefly system actually power my home?',
             a: `<p>Every watt your home uses — from the battery, your solar panels, or CFE — passes through the hybrid inverter before it reaches your outlets. The inverter is the heart of the system.</p>
 <p>When you’re running on <strong>battery or solar</strong>, the inverter generates a clean, pure sine wave from scratch — the stable, ideal form of power your electronics are designed for.</p>
-<p>When power comes from <strong>CFE</strong>, the inverter passes it through while monitoring it <strong>60 times per second</strong>, confirming the voltage stays within safe limits — never spiking above or dropping below the threshold for safe operation.</p>
+<p>When power comes from <strong>CFE</strong>, the inverter passes it through while continuously monitoring it, confirming the voltage stays within safe limits — never spiking above or dropping below the threshold for safe operation.</p>
 <p>The result: your home always receives clean, conditioned power, and your sensitive equipment is protected from the voltage spikes and dirty power that often come directly from the grid.</p>`,
           },
           {
@@ -150,7 +150,8 @@ export const faqData: Record<Locale, FaqContent> = {
 <li>Only drawing from CFE when the battery is low and no other source (solar or generator) is available</li>
 </ul>
 <p><strong>Firefly with solar panels delivers the biggest bill reduction.</strong> Beyond powering your home and charging the battery, surplus daytime generation is fed back to the grid under Mexico’s net metering program (<em>medición neta</em>), earning kWh credits that offset what you draw at night. In effect, the sunlight you capture by day pays for the power you use after dark.</p>
-<p>The result: your metered CFE consumption drops significantly, pushing you back toward the cheaper tiers — where the savings compound over every billing period.</p>`,
+<p>The result: your metered CFE consumption drops significantly, pushing you back toward the cheaper tiers — where the savings compound over every billing period.</p>
+<p><em>Savings are estimates: they depend on your usage, the weather and CFE tariffs, and are not guaranteed. Your proposal shows the estimate for your home.</em></p>`,
           },
           {
             q: 'Does the system work with net metering (medición neta)?',
@@ -169,13 +170,14 @@ export const faqData: Record<Locale, FaqContent> = {
             a: `<div class="ff-faq__tablewrap"><table>
 <thead><tr><th>Equipment</th><th>Warranty</th><th>Coverage</th></tr></thead>
 <tbody>
-<tr><td>Inverter</td><td>8 years</td><td>Parts, labor, and after-sales support</td></tr>
-<tr><td>Battery system</td><td>8 years</td><td>Parts, labor, and after-sales support</td></tr>
-<tr><td>Solar panels — materials</td><td>Typically 25 years</td><td>Product and workmanship defects</td></tr>
+<tr><td>Inverter</td><td>8 years</td><td>Firefly warranty on the equipment: parts, repair labor and local support</td></tr>
+<tr><td>Battery system</td><td>8 years</td><td>Firefly warranty on the equipment: parts, repair labor and local support</td></tr>
+<tr><td>Installation workmanship</td><td>2 years from commissioning</td><td>Parts and labor of the installation</td></tr>
+<tr><td>Solar panels — materials</td><td>Typically 15–25 years (manufacturer)</td><td>Product and workmanship defects</td></tr>
 <tr><td>Solar panels — power output</td><td>Typically 30 years</td><td>Long-term power output retention guarantee</td></tr>
 </tbody>
 </table></div>
-<p>Solar panel warranty terms vary by manufacturer. Your proposal will list the exact warranty figures for the panels specified in your system.</p>`,
+<p>Solar panel warranty terms vary by manufacturer. Your proposal will list the exact warranty figures for the panels specified in your system. <a href="/legal/warranty/">Read the full warranty terms</a>.</p>`,
           },
         ],
       },
@@ -202,7 +204,7 @@ export const faqData: Record<Locale, FaqContent> = {
             q: '¿Cómo alimenta realmente mi casa el sistema Firefly?',
             a: `<p>Cada watt que consume su casa — provenga de la batería, de sus paneles solares o de CFE — pasa a través del inversor híbrido antes de llegar a sus contactos. El inversor es el corazón del sistema.</p>
 <p>Cuando opera con <strong>batería o solar</strong>, el inversor genera desde cero una onda senoidal limpia y pura — la forma de energía estable e ideal para la que están diseñados sus electrónicos.</p>
-<p>Cuando la energía viene de <strong>CFE</strong>, el inversor la deja pasar mientras la monitorea <strong>60 veces por segundo</strong>, confirmando que el voltaje se mantenga dentro de límites seguros — sin picos por encima ni caídas por debajo del umbral de operación segura.</p>
+<p>Cuando la energía viene de <strong>CFE</strong>, el inversor la deja pasar mientras la monitorea de forma continua, confirmando que el voltaje se mantenga dentro de límites seguros — sin picos por encima ni caídas por debajo del umbral de operación segura.</p>
 <p>El resultado: su casa siempre recibe energía limpia y acondicionada, y sus equipos sensibles quedan protegidos de los picos de voltaje y la energía sucia que frecuentemente vienen directo de la red.</p>`,
           },
           {
@@ -296,7 +298,8 @@ export const faqData: Record<Locale, FaqContent> = {
 <li>Tomar energía de CFE solo cuando la batería está baja y ninguna otra fuente (solar o generador) está disponible</li>
 </ul>
 <p><strong>Firefly con paneles solares ofrece la mayor reducción del recibo.</strong> Además de alimentar su casa y cargar la batería, la generación excedente del día se entrega de vuelta a la red bajo el programa de medición neta de México (<em>medición neta</em>), generando créditos en kWh que compensan lo que consume de noche. En efecto, el sol que capta de día paga la energía que usa de noche.</p>
-<p>El resultado: su consumo medido por CFE cae considerablemente, regresándolo a los bloques más económicos — donde los ahorros se acumulan en cada período de facturación.</p>`,
+<p>El resultado: su consumo medido por CFE cae considerablemente, regresándolo a los bloques más económicos — donde los ahorros se acumulan en cada período de facturación.</p>
+<p><em>El ahorro es una estimación: depende de tu consumo, el clima y las tarifas de CFE, y no está garantizado. Tu propuesta muestra la estimación para tu casa.</em></p>`,
           },
           {
             q: '¿Funciona el sistema con medición neta?',
@@ -315,13 +318,14 @@ export const faqData: Record<Locale, FaqContent> = {
             a: `<div class="ff-faq__tablewrap"><table>
 <thead><tr><th>Equipo</th><th>Garantía</th><th>Cobertura</th></tr></thead>
 <tbody>
-<tr><td>Inversor</td><td>8 años</td><td>Partes, mano de obra y soporte posventa</td></tr>
-<tr><td>Sistema de batería</td><td>8 años</td><td>Partes, mano de obra y soporte posventa</td></tr>
-<tr><td>Paneles solares — materiales</td><td>Típicamente 25 años</td><td>Defectos de producto y de fabricación</td></tr>
+<tr><td>Inversor</td><td>8 años</td><td>Garantía Firefly en el equipo: partes, mano de obra de reparación y soporte local</td></tr>
+<tr><td>Sistema de batería</td><td>8 años</td><td>Garantía Firefly en el equipo: partes, mano de obra de reparación y soporte local</td></tr>
+<tr><td>Instalación (mano de obra)</td><td>2 años desde la puesta en marcha</td><td>Partes y mano de obra de la instalación</td></tr>
+<tr><td>Paneles solares — materiales</td><td>Típicamente 15–25 años (fabricante)</td><td>Defectos de producto y de fabricación</td></tr>
 <tr><td>Paneles solares — potencia de salida</td><td>Típicamente 30 años</td><td>Garantía de retención de potencia de salida a largo plazo</td></tr>
 </tbody>
 </table></div>
-<p>Los términos de garantía de los paneles solares varían según el fabricante. Su propuesta detallará las cifras exactas de garantía para los paneles especificados en su sistema.</p>`,
+<p>Los términos de garantía de los paneles solares varían según el fabricante. Su propuesta detallará las cifras exactas de garantía para los paneles especificados en su sistema. <a href="/es/legal/warranty/">Consulta la póliza de garantía completa</a>.</p>`,
           },
         ],
       },

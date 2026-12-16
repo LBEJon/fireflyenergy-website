@@ -1,6 +1,8 @@
 ---
 import { t, type Locale } from '../../lib/i18n';
 import SiteVisitLead from './SiteVisitLead.astro';
+import FormConsent from '../FormConsent.astro';
+import { legalCopy, legalHref } from '../../lib/legal';
 
 interface Props {
   locale: Locale;
@@ -81,6 +83,7 @@ const backupOpts = ['4', '8', '12', '24'];
               <input type="file" multiple accept="image/*,application/pdf" data-cfe-file />
               <span class="ff-as__upload-hint">{t(locale, 'assessment.consumption.upload_hint')}</span>
             </label>
+            <p class="ff-as__upload-privacy">{legalCopy[locale].upload} <a href={legalHref(locale, 'privacy')} target="_blank" rel="noopener">{legalCopy[locale].shortLink}</a>.</p>
             <!-- "Add the back" picks extra pages for the bill just read (re-uploaded together). -->
             <input type="file" multiple accept="image/*" data-cfe-back-file hidden aria-hidden="true" tabindex="-1" />
             <p class="ff-as__cfe-status" data-cfe-status role="status" hidden></p>
@@ -263,6 +266,7 @@ const backupOpts = ['4', '8', '12', '24'];
                 </label>
               </div>
 
+              <FormConsent locale={locale} />
               <button type="submit" class="ff-as__submit" data-submit disabled>{t(locale, 'assessment.form.submit')}</button>
               <div class="ff-as__softnets">
                 <a class="ff-as__soft" href={waHref} target="_blank" rel="noopener" data-soft-wa>{t(locale, 'assessment.form.soft_whatsapp')}</a>
@@ -364,6 +368,9 @@ const backupOpts = ['4', '8', '12', '24'];
   .ff-as__upload:hover { border-color: var(--ff-green); }
   .ff-as__upload-label { font-weight: 700; color: var(--ff-ink); }
   .ff-as__upload-hint { color: var(--ff-slate); font-size: var(--fs-small); }
+  .ff-as__upload-privacy { margin: .5rem 0 0; color: var(--ff-slate); font-size: var(--fs-small); line-height: 1.5; }
+  .ff-as__upload-privacy a { color: var(--ff-ink); text-decoration: underline; }
+  .ff-as__upload-privacy a:focus-visible { outline: 3px solid var(--ff-ink); outline-offset: 2px; }
   .ff-as__cfe-status { font-size: var(--fs-small); color: var(--ff-accent-dk); font-weight: 700; margin: 0; }
   .ff-as__meters { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
   /* Meter rows are built in JS (no Astro scope attribute) — hence :global(). */
@@ -378,7 +385,7 @@ const backupOpts = ['4', '8', '12', '24'];
     font-size: var(--fs-small); font-weight: 700; color: var(--ff-ink);
   }
   .ff-as__meters :global(.ff-as__meter-kwh input) {
-    width: 6rem; box-sizing: border-box; padding: 0.45rem 0.6rem; border: 2px solid var(--ff-line);
+    width: 6rem; box-sizing: border-box; padding: 0.45rem 0.6rem; border: 2px solid var(--ff-field-line);
     border-radius: var(--r-md); font-family: var(--ff-sans); font-size: var(--fs-body); background: var(--ff-white);
   }
   .ff-as__meters :global(.ff-as__meter-kwh input:focus-visible) { outline: 3px solid var(--ff-accent-dk); outline-offset: 1px; border-color: var(--ff-accent); }
@@ -418,7 +425,7 @@ const backupOpts = ['4', '8', '12', '24'];
   .ff-as__field-label { display: block; font-weight: 700; font-size: var(--fs-small); color: var(--ff-ink); margin-bottom: 0.3rem; }
   .ff-as__field input, .ff-as__field select {
     width: 100%; box-sizing: border-box; padding: 0.7rem 0.9rem;
-    border: 2px solid var(--ff-line); border-radius: var(--r-md);
+    border: 2px solid var(--ff-field-line); border-radius: var(--r-md);
     font-family: var(--ff-sans); font-size: var(--fs-body); background: var(--ff-paper);
   }
   .ff-as__field input:focus-visible, .ff-as__field select:focus-visible { outline: 3px solid var(--ff-accent-dk); outline-offset: 1px; border-color: var(--ff-accent); }
@@ -442,11 +449,11 @@ const backupOpts = ['4', '8', '12', '24'];
     font-size: var(--fs-body); color: var(--ff-ink);
   }
   .ff-as__check-row { justify-content: flex-start; gap: 0.6rem; cursor: pointer; }
-  .ff-as__num-row input { width: 88px; box-sizing: border-box; padding: 0.45rem 0.6rem; border: 2px solid var(--ff-line); border-radius: var(--r-md); font-family: var(--ff-sans); background: var(--ff-white); text-align: right; }
+  .ff-as__num-row input { width: 88px; box-sizing: border-box; padding: 0.45rem 0.6rem; border: 2px solid var(--ff-field-line); border-radius: var(--r-md); font-family: var(--ff-sans); background: var(--ff-white); text-align: right; }
   /* Appliance counts use a −/＋ stepper: center the input, tighten the buttons. */
   .ff-as__num-row .ff-as__stepper input { width: 3rem; text-align: center; padding: 0.45rem 0.3rem; }
   .ff-as__num-row .ff-as__step-btn { width: 2.2rem; height: 2.2rem; font-size: 1.25rem; flex: 0 0 auto; }
-  .ff-as__num-row select { padding: 0.45rem 0.6rem; border: 2px solid var(--ff-line); border-radius: var(--r-md); font-family: var(--ff-sans); background: var(--ff-white); }
+  .ff-as__num-row select { padding: 0.45rem 0.6rem; border: 2px solid var(--ff-field-line); border-radius: var(--r-md); font-family: var(--ff-sans); background: var(--ff-white); }
 
   /* ---- Choices ---- */
   .ff-as__choices { display: grid; gap: var(--sp-2); }
@@ -485,7 +492,7 @@ const backupOpts = ['4', '8', '12', '24'];
   .ff-as__step-btn:focus-visible { outline: 3px solid var(--ff-accent-dk); outline-offset: 2px; }
   .ff-as__step-input {
     width: 4rem; text-align: center; font-weight: 700; color: var(--ff-ink); font-size: var(--fs-body);
-    border: 2px solid var(--ff-line); border-radius: var(--r-md); padding: 0.45rem 0.3rem;
+    border: 2px solid var(--ff-field-line); border-radius: var(--r-md); padding: 0.45rem 0.3rem;
     font-family: var(--ff-sans); background: var(--ff-paper);
   }
   .ff-as__step-input:focus-visible { outline: 3px solid var(--ff-accent-dk); outline-offset: 1px; border-color: var(--ff-accent); }
@@ -530,7 +537,7 @@ const backupOpts = ['4', '8', '12', '24'];
   .ff-as__phone-row { display: flex; gap: 0.5rem; align-items: stretch; }
   .ff-as__cc {
     flex: 0 0 auto; width: auto; max-width: 6.5rem; box-sizing: border-box; padding: 0.7rem 0.6rem;
-    border: 2px solid var(--ff-line); border-radius: var(--r-md);
+    border: 2px solid var(--ff-field-line); border-radius: var(--r-md);
     font-family: var(--ff-sans); font-size: var(--fs-body); background: var(--ff-paper); cursor: pointer;
   }
   .ff-as__cc:focus-visible { outline: 3px solid var(--ff-accent-dk); outline-offset: 1px; border-color: var(--ff-accent); }

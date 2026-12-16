@@ -21,6 +21,7 @@
   --ff-paper:        #F8F9F4; /* warm off-white page bg — softer & more economical-feeling than pure white */
   --ff-mist:         #EEF0E8; /* alternate section / card edge */
   --ff-line:         #E2E5DA; /* hairline borders */
+  --ff-field-line:   #7D828C; /* form-field borders: 3.6:1 on paper, meets WCAG 1.4.11 non-text contrast */
   --ff-slate:        #5B606B; /* secondary text on light */
   --ff-storm:        #9498A1; /* captions, fine print */
 

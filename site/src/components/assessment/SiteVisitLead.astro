@@ -1,5 +1,6 @@
 ---
 import { t, type Locale } from '../../lib/i18n';
+import FormConsent from '../FormConsent.astro';
 
 interface Props {
   locale: Locale;
@@ -67,6 +68,7 @@ const waHref = `https://wa.me/${waNumber}`;
       </label>
     </div>
 
+    <FormConsent locale={locale} />
     <button type="submit" class="ff-sv__submit" data-sv-submit disabled>{t(locale, 'assessment.sv.submit')}</button>
 
     <div class="ff-sv__softnets">
@@ -100,7 +102,7 @@ const waHref = `https://wa.me/${waNumber}`;
   .ff-sv__label { display: block; font-weight: 700; font-size: var(--fs-small); color: var(--ff-ink); margin-bottom: 0.3rem; }
   .ff-sv__field input, .ff-sv__field textarea {
     width: 100%; box-sizing: border-box; padding: 0.7rem 0.9rem;
-    border: 2px solid var(--ff-line); border-radius: var(--r-md);
+    border: 2px solid var(--ff-field-line); border-radius: var(--r-md);
     font-family: var(--ff-sans); font-size: var(--fs-body); background: var(--ff-paper);
     resize: vertical;
   }
@@ -110,7 +112,7 @@ const waHref = `https://wa.me/${waNumber}`;
   .ff-sv__phone-row { display: flex; gap: 0.5rem; }
   .ff-sv__cc {
     flex: 0 0 auto; width: auto; box-sizing: border-box; padding: 0.7rem 0.6rem;
-    border: 2px solid var(--ff-line); border-radius: var(--r-md);
+    border: 2px solid var(--ff-field-line); border-radius: var(--r-md);
     font-family: var(--ff-sans); font-size: var(--fs-body); background: var(--ff-paper); cursor: pointer;
   }
   .ff-sv__cc:focus-visible { outline: 3px solid var(--ff-accent-dk); outline-offset: 1px; border-color: var(--ff-accent); }

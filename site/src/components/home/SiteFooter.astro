@@ -1,6 +1,8 @@
 ---
 import { homeCopy } from '../../content/home';
 import { altUrl, t, type Locale } from '../../lib/i18n';
+import { LEGAL, LEGAL_DOCS, legalCopy, legalHref } from '../../lib/legal';
+import CookieConsent from '../CookieConsent.astro';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -8,6 +10,7 @@ const c = homeCopy[locale];
 const wa = `https://wa.me/${t(locale, 'common.whatsapp')}`;
 const phone = t(locale, 'common.phone');
 const email = t(locale, 'common.email');
+const lg = legalCopy[locale];
 ---
 <footer class="ft">
   <div class="wrap ft__grid">
@@ -30,20 +33,37 @@ const email = t(locale, 'common.email');
       <a href={`mailto:${email}`} data-track="contact_email">{email}</a>
       <a href={wa} target="_blank" rel="noopener" data-track="contact_whatsapp">WhatsApp</a>
     </div>
+    <nav aria-label={lg.legalTitle}>
+      <h3>{lg.legalTitle}</h3>
+      {LEGAL_DOCS.map((d) => <a href={legalHref(locale, d)}>{lg.titles[d]}</a>)}
+      <button type="button" class="ft__cookies" data-cookie-prefs>{lg.cookies}</button>
+    </nav>
   </div>
   <div class="wrap ft__base">
-    <span>© {new Date().getFullYear()} {c.footer.by}. {c.footer.rights}</span>
+    <p class="ft__legal">
+      {LEGAL.tradeName} · {LEGAL.legalName} · {lg.rfc} {LEGAL.rfc}<br />
+      {LEGAL.address}<br />
+      <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a> · <a href={`mailto:${email}`}>{email}</a>
+    </p>
+    <span>© {new Date().getFullYear()} {LEGAL.legalName} {c.footer.rights}</span>
   </div>
 </footer>
+<CookieConsent locale={locale} />
 
 <style>
   .ft { background: var(--night); color: var(--on-night-2); padding: 4.5rem 0 2rem; border-top: 1px solid var(--night-line); }
-  .ft__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 3rem; }
+  .ft__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 3rem; }
   .ft p { margin: 1rem 0 0; max-width: 30ch; line-height: 1.55; }
   .ft__area { color: var(--ff-green); font-weight: 600; }
   .ft h3 { margin: 0 0 1rem; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--on-night); }
   .ft a { display: block; color: var(--on-night-2); text-decoration: none; padding: .3rem 0; }
-  .ft a:hover { color: var(--on-night); }
+  .ft a:hover, .ft__cookies:hover { color: var(--on-night); }
+  .ft a:focus-visible, .ft__cookies:focus-visible { outline: 2px solid var(--ff-green); outline-offset: 2px; }
+  .ft__cookies { display: block; background: none; border: 0; padding: .3rem 0; font: inherit; color: var(--on-night-2); text-decoration: underline; cursor: pointer; text-align: left; }
+  .ft .ft__legal { max-width: none; margin: 0 0 1rem; line-height: 1.6; }
+  .ft .ft__legal a { display: inline; padding: 0; }
   .ft__base { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--night-line); font-size: .85rem; }
   @media (max-width: 900px) { .ft__grid { grid-template-columns: 1fr; } }
+  /* Clear the fixed mobile action bar (HomePage .mbar) so the legal line is never hidden under it. */
+  @media (max-width: 700px) { .ft { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); } }
 </style>

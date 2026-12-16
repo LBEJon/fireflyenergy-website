@@ -21,7 +21,14 @@ assert.equal(buildLeadRow({ name: "A", contact: "4151805030" }).phone, "52415180
 
 // config merge preserves caller keys
 assert.deepEqual(buildLeadRow({ name: "A", phone: "4151805030", whatsapp: true, config: { siteVisitRequested: true } }).config,
-  { siteVisitRequested: true, whatsapp_is_same: true });
+  { siteVisitRequested: true, whatsapp_is_same: true, privacy_ack_missing: true });
+
+// consent: a lead with the acknowledgment keeps it (and its notice_version); one without is flagged
+const consent = { privacy_notice_ack: true, marketing_opt_in: false, notice_version: "2026-12-15-draft", at: "2026-12-15T00:00:00Z" };
+const withAck = buildLeadRow({ name: "A", phone: "4151805030", config: { consent } }).config;
+assert.equal(withAck.privacy_ack_missing, false);
+assert.equal(withAck.consent.notice_version, "2026-12-15-draft");
+assert.equal(buildLeadRow({ name: "A", phone: "4151805030", config: { consent: { privacy_notice_ack: "yes" } } }).config.privacy_ack_missing, true);
 
 // name + no contact → reject; honeypot → spam
 assert.throws(() => buildLeadRow({ name: "A" }), /missing_contact/);
