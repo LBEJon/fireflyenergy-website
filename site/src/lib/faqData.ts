@@ -170,8 +170,8 @@ export const faqData: Record<Locale, FaqContent> = {
             a: `<div class="ff-faq__tablewrap"><table>
 <thead><tr><th>Equipment</th><th>Warranty</th><th>Coverage</th></tr></thead>
 <tbody>
-<tr><td>Inverter</td><td>8 years</td><td>Firefly warranty: parts, labor and local support</td></tr>
-<tr><td>Battery system</td><td>8 years</td><td>Firefly warranty: parts, labor and local support</td></tr>
+<tr><td>Inverter</td><td>8 years</td><td>Firefly warranty on the equipment: parts, repair labor and local support</td></tr>
+<tr><td>Battery system</td><td>8 years</td><td>Firefly warranty on the equipment: parts, repair labor and local support</td></tr>
 <tr><td>Installation workmanship</td><td>2 years from commissioning</td><td>Parts and labor of the installation</td></tr>
 <tr><td>Solar panels — materials</td><td>Typically 15–25 years (manufacturer)</td><td>Product and workmanship defects</td></tr>
 <tr><td>Solar panels — power output</td><td>Typically 30 years</td><td>Long-term power output retention guarantee</td></tr>
@@ -318,8 +318,8 @@ export const faqData: Record<Locale, FaqContent> = {
             a: `<div class="ff-faq__tablewrap"><table>
 <thead><tr><th>Equipo</th><th>Garantía</th><th>Cobertura</th></tr></thead>
 <tbody>
-<tr><td>Inversor</td><td>8 años</td><td>Garantía Firefly: partes, mano de obra y soporte local</td></tr>
-<tr><td>Sistema de batería</td><td>8 años</td><td>Garantía Firefly: partes, mano de obra y soporte local</td></tr>
+<tr><td>Inversor</td><td>8 años</td><td>Garantía Firefly en el equipo: partes, mano de obra de reparación y soporte local</td></tr>
+<tr><td>Sistema de batería</td><td>8 años</td><td>Garantía Firefly en el equipo: partes, mano de obra de reparación y soporte local</td></tr>
 <tr><td>Instalación (mano de obra)</td><td>2 años desde la puesta en marcha</td><td>Partes y mano de obra de la instalación</td></tr>
 <tr><td>Paneles solares — materiales</td><td>Típicamente 15–25 años (fabricante)</td><td>Defectos de producto y de fabricación</td></tr>
 <tr><td>Paneles solares — potencia de salida</td><td>Típicamente 30 años</td><td>Garantía de retención de potencia de salida a largo plazo</td></tr>

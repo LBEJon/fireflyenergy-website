@@ -102,7 +102,7 @@ const en = {
     steps: [
       { h: 'Send your bill or book a visit', p: 'Upload a photo of your CFE bill or ask for a site visit. Two minutes, no obligation.' },
       { h: 'We size it and send a proposal', p: 'We read your real usage and design the system around it: what stays on, for how long.' },
-      { h: 'We install and stay on call', p: 'Our own local crew installs and configures everything, backed by an 8-year equipment warranty and local support.' },
+      { h: 'We install and stay on call', p: 'Our own local crew installs and configures everything, backed by an 8-year equipment warranty, 2 years on our installation work and local support.' },
     ],
     cta: 'Start with my CFE bill',
   },
@@ -253,7 +253,7 @@ const es: HomeCopy = {
     steps: [
       { h: 'Envía tu recibo o agenda una visita', p: 'Sube una foto de tu recibo de CFE o pide una visita. Dos minutos, sin compromiso.' },
       { h: 'Lo dimensionamos y te enviamos una propuesta', p: 'Leemos tu consumo real y diseñamos el sistema a partir de él: qué se queda encendido y por cuánto tiempo.' },
-      { h: 'Instalamos y seguimos contigo', p: 'Nuestro propio equipo local instala y configura todo, con garantía de 8 años en el equipo y soporte local.' },
+      { h: 'Instalamos y seguimos contigo', p: 'Nuestro propio equipo local instala y configura todo, con garantía de 8 años en el equipo, 2 años en nuestro trabajo de instalación y soporte local.' },
     ],
     cta: 'Empezar con mi recibo de CFE',
   },
